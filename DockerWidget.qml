@@ -142,7 +142,7 @@ PluginComponent {
         }
     }
 
-    function section(key, title, count, icon, out) {
+    function pushSection(key, title, count, icon, out) {
         var open = isExpanded(key, false);
         out.push({
             key: key,
@@ -201,10 +201,10 @@ PluginComponent {
         var standalone = s.containers.filter(function (c) {
             return !c.project;
         });
-        if (standalone.length && section("section:containers", tr("Containers"), standalone.length, "deployed_code", out))
+        if (standalone.length && pushSection("section:containers", tr("Containers"), standalone.length, "deployed_code", out))
             containerRows(standalone, 1, out);
 
-        if (section("section:images", tr("Images"), s.images.length, "layers", out))
+        if (pushSection("section:images", tr("Images"), s.images.length, "layers", out))
             for (var i = 0; i < s.images.length; i++) {
                 var im = s.images[i];
                 out.push({
@@ -219,7 +219,7 @@ PluginComponent {
                 });
             }
 
-        if (section("section:networks", tr("Networks"), s.networks.length, "lan", out))
+        if (pushSection("section:networks", tr("Networks"), s.networks.length, "lan", out))
             for (var k = 0; k < s.networks.length; k++) {
                 var nw = s.networks[k];
                 out.push({
@@ -234,7 +234,7 @@ PluginComponent {
                 });
             }
 
-        if (section("section:volumes", tr("Volumes"), s.volumes.length, "database", out))
+        if (pushSection("section:volumes", tr("Volumes"), s.volumes.length, "database", out))
             for (var v = 0; v < s.volumes.length; v++) {
                 var vo = s.volumes[v];
                 out.push({
@@ -798,7 +798,7 @@ PluginComponent {
 
     // --- Bar pill ---
 
-    readonly property string pillText: {
+    readonly property string pillLabel: {
         if (!available)
             return "!";
         if (pillMode === "icon")
@@ -820,7 +820,7 @@ PluginComponent {
 
             StyledText {
                 visible: text !== ""
-                text: root.pillText
+                text: root.pillLabel
                 font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
                 color: root.available ? Theme.surfaceText : Theme.error
                 anchors.verticalCenter: parent.verticalCenter
@@ -840,7 +840,7 @@ PluginComponent {
 
             StyledText {
                 visible: text !== ""
-                text: root.pillText
+                text: root.pillLabel
                 font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
                 color: root.available ? Theme.surfaceText : Theme.error
                 anchors.horizontalCenter: parent.horizontalCenter
