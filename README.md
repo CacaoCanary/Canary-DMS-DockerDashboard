@@ -1,6 +1,6 @@
 # Docker Dashboard
 
-A [Dux Shell](https://github.com/duxlabs-dev/dux-shell) bar widget for Docker.
+A [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) bar widget for Docker.
 
 ![screenshot](screenshot.png)
 
